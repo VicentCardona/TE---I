@@ -18,7 +18,7 @@ const SectionTitle = ({ children, color = "text-[#2156A0]" }: { children: React.
 );
 
 const SubTitle = ({ children }: { children: React.ReactNode }) => (
-  <h3 className="text-xl font-semibold text-[#2156A0] pt-2">{children}</h3>
+  <h3 className="text-xl font-semibold text-[#2156A0] pt-4 mb-2">{children}</h3>
 );
 
 const FormulaBox = ({ title, children }: { title?: string, children: React.ReactNode }) => (
@@ -30,21 +30,11 @@ const FormulaBox = ({ title, children }: { title?: string, children: React.React
   </div>
 );
 
-const KatexBlock = ({ expression, display = true }: { expression: string, display?: boolean }) => {
-  return <span dangerouslySetInnerHTML={{ __html: display ? `$$${expression}$$` : `$${expression}$` }} />;
-};
-
-const NavButton = ({ onClick, children, primary = false }: { onClick: () => void, children: React.ReactNode, primary?: boolean }) => (
-  <button 
-    onClick={onClick}
-    className={`text-sm font-semibold px-4 py-2 rounded-full transition-colors ${
-      primary 
-        ? 'bg-[#2156A0] text-white hover:bg-blue-800' 
-        : 'bg-white border border-[#2156A0] text-[#2156A0] hover:bg-blue-50'
-    }`}
-  >
-    {children}
-  </button>
+const DiagramBox = ({ title, children }: { title?: string, children: React.ReactNode }) => (
+    <div className="bg-white border border-slate-200 p-6 rounded-lg my-4 flex flex-col items-center shadow-sm">
+        {title && <h4 className="font-semibold text-slate-600 mb-4">{title}</h4>}
+        {children}
+    </div>
 );
 
 const PrintButton = () => (
@@ -89,8 +79,8 @@ const HomePage = ({ navigate }: { navigate: (view: ViewState) => void }) => {
             <div className="bg-white p-6 rounded-lg shadow-md border-l-4 border-[#EAB308] flex flex-col justify-between hover:shadow-lg transition-shadow">
                 <div>
                     <span className="inline-block bg-slate-100 text-[#EAB308] text-xs font-bold px-3 py-1 rounded-full mb-3">PAS 2: FONAMENTS</span>
-                    <h3 className="text-xl font-semibold text-[#2156A0] mb-2">UP 2: Anàlisi de Circuits de CC</h3>
-                    <p className="text-slate-600 mb-4 text-sm">Aplicació de les lleis fonamentals de l'electrocinètica (Ohm, Kirchhoff) per a l'anàlisi i resolució de circuits de Corrent Continu.</p>
+                    <h3 className="text-xl font-semibold text-[#2156A0] mb-2">UP 2: Electricitat i Corrent Continu</h3>
+                    <p className="text-slate-600 mb-4 text-sm">Anàlisi de circuits complexos, Llei d'Ohm Generalitzada, Kirchhoff i Màquines Elèctriques.</p>
                 </div>
                  <div className="flex flex-wrap gap-2 mt-4">
                     <button onClick={() => navigate('up2_notes')} className="flex-grow text-center bg-[#EAB308] text-white text-xs font-semibold px-3 py-2 rounded hover:bg-opacity-90 transition-colors">
@@ -295,98 +285,208 @@ const UP2Notes = () => (
     <div className="space-y-8 animate-fade-in">
         <div className="bg-[#EAB308] text-white p-6 rounded-xl shadow-md mb-8">
             <h1 className="text-2xl font-bold">UP 2: Electricitat i Corrent Continu</h1>
-            <p className="mt-2 text-yellow-100">Anàlisi de circuits elèctrics, lleis fonamentals i magnituds.</p>
+            <p className="mt-2 text-yellow-100">Naturalesa del corrent, lleis fonamentals, anàlisi de circuits i màquines elèctriques.</p>
         </div>
 
+        {/* 1. Naturalesa del Corrent */}
         <section>
-            <SectionTitle color="text-[#EAB308]">1. La Naturalesa de l'Electricitat</SectionTitle>
-            <p>El corrent elèctric és el <strong>flux ordenat d'electrons</strong> a través d'un material conductor. Per tal que hi hagi circulació, necessitem un circuit tancat i una diferència de potencial (voltatge) que empenyi els electrons.</p>
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mt-6">
+            <SectionTitle color="text-[#EAB308]">1. La Naturalesa del Corrent Elèctric</SectionTitle>
+            
+            <SubTitle>L'Àtom i les Càrregues</SubTitle>
+            <p className="mb-4">Tota la matèria està formada per àtoms. Al nucli hi trobem protons (càrrega +) i neutrons (neutres), mentre que els <strong>electrons</strong> (càrrega -) orbiten al voltant. L'electricitat és el moviment d'aquests electrons lliures a través d'un material conductor.</p>
+            
+            <SubTitle>El Sentit del Corrent</SubTitle>
+            <div className="flex flex-col md:flex-row gap-6 items-center bg-yellow-50 p-6 rounded-lg border border-yellow-200">
+                <div className="flex-1">
+                    <ul className="list-disc list-inside space-y-2">
+                        <li><strong>Sentit Real:</strong> Els electrons (negatius) viatgen del pol negatiu (-) al positiu (+).</li>
+                        <li><strong>Sentit Convencional:</strong> Històricament es va definir que el corrent va del pol positiu (+) al negatiu (-). <strong>Aquest és el que utilitzarem per als càlculs.</strong></li>
+                    </ul>
+                </div>
+                <div className="w-full md:w-48 h-24 bg-white border border-slate-300 relative rounded flex items-center justify-center overflow-hidden">
+                    <div className="absolute top-1/2 left-4 right-4 h-1 bg-slate-800"></div>
+                    <div className="absolute top-1/2 left-1/2 transform -translate-y-1/2 -translate-x-1/2 bg-blue-500 text-white text-xs px-2 py-1 rounded">e⁻ &rarr;</div>
+                    <div className="absolute top-2 right-2 text-red-600 font-bold">+</div>
+                    <div className="absolute top-2 left-2 text-blue-600 font-bold">-</div>
+                    <div className="absolute bottom-2 w-full text-center text-[10px] text-slate-500">Sentit Real</div>
+                </div>
+            </div>
+
+            <SubTitle>Classes de Corrent Elèctric</SubTitle>
+            <div className="grid md:grid-cols-2 gap-8 mt-4">
+                <DiagramBox title="Corrent Continu (CC / DC)">
+                    <svg viewBox="0 0 200 100" className="w-full h-32 border-b border-l border-slate-400">
+                        <path d="M0,50 L200,50" stroke="#EAB308" strokeWidth="4" />
+                        <text x="10" y="20" fill="#64748b" fontSize="12">Voltatge (V)</text>
+                        <text x="150" y="90" fill="#64748b" fontSize="12">Temps (t)</text>
+                    </svg>
+                    <p className="mt-4 text-sm text-center">Els electrons circulen sempre en el mateix sentit i amb intensitat constant (Ex: Piles, Bateries).</p>
+                </DiagramBox>
+                <DiagramBox title="Corrent Altern (CA / AC)">
+                     <svg viewBox="0 0 200 100" className="w-full h-32 border-b border-l border-slate-400">
+                        <path d="M0,50 Q50,0 100,50 T200,50" stroke="#2156A0" strokeWidth="4" fill="none"/>
+                         <text x="10" y="20" fill="#64748b" fontSize="12">Voltatge (V)</text>
+                        <text x="150" y="90" fill="#64748b" fontSize="12">Temps (t)</text>
+                    </svg>
+                    <p className="mt-4 text-sm text-center">Els electrons canvien de sentit periòdicament (50 vegades per segon a Europa). (Ex: Endolls de casa).</p>
+                </DiagramBox>
+            </div>
+        </section>
+
+        {/* 2. Magnituds Fonamentals */}
+        <section>
+            <SectionTitle color="text-[#EAB308]">2. Magnituds Elèctriques</SectionTitle>
+             <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
                 <div className="bg-white p-4 rounded shadow border-t-4 border-yellow-400">
-                    <h4 className="font-bold text-lg mb-2">Voltatge (V)</h4>
-                    <p className="text-sm text-slate-600">L'energia que impulsa els electrons. També anomenat Tensió o Diferència de Potencial.</p>
-                    <p className="font-bold mt-2">Unitat: Volt (V)</p>
+                    <h4 className="font-bold text-lg mb-2">Tensió (V)</h4>
+                    <p className="text-sm text-slate-600">Energia per unitat de càrrega. Diferència de potencial.</p>
+                    <p className="font-bold mt-2">Volt (V)</p>
                 </div>
                 <div className="bg-white p-4 rounded shadow border-t-4 border-yellow-400">
                     <h4 className="font-bold text-lg mb-2">Intensitat (I)</h4>
-                    <p className="text-sm text-slate-600">La quantitat d'electrons que passen per un punt en un segon.</p>
-                    <p className="font-bold mt-2">Unitat: Amper (A)</p>
+                    <p className="text-sm text-slate-600">Cabal d'electrons (Coulombs/segon).</p>
+                    <p className="font-bold mt-2">Amper (A)</p>
                 </div>
                 <div className="bg-white p-4 rounded shadow border-t-4 border-yellow-400">
                     <h4 className="font-bold text-lg mb-2">Resistència (R)</h4>
-                    <p className="text-sm text-slate-600">L'oposició que presenta un material al pas del corrent.</p>
-                    <p className="font-bold mt-2">Unitat: Ohm ($\Omega$)</p>
+                    <p className="text-sm text-slate-600">Oposició al pas del corrent. Depèn del material.</p>
+                    <p className="font-bold mt-2">Ohm ($\Omega$)</p>
                 </div>
             </div>
-        </section>
-
-        <section>
-            <SectionTitle color="text-[#EAB308]">2. Llei d'Ohm</SectionTitle>
-            <p className="mb-4">La llei fonamental que relaciona les tres magnituds bàsiques. Estableix que la intensitat és directament proporcional al voltatge i inversament proporcional a la resistència.</p>
-            <FormulaBox title="Fórmula Fonamental">
+            <FormulaBox title="Llei d'Ohm (Receptors passius)">
                 $$ V = I \cdot R $$
-                <div className="flex gap-8 mt-4 text-sm text-slate-700 justify-center">
-                    <span>{`$I = \\frac{V}{R}$`}</span>
-                    <span>{`$R = \\frac{V}{I}$`}</span>
-                </div>
             </FormulaBox>
-        </section>
-
-        <section>
-            <SectionTitle color="text-[#EAB308]">3. Resistència d'un Conductor</SectionTitle>
-            <p>La resistència d'un cable depèn del seu material ($\rho$), la seva longitud ($L$) i la seva secció ($S$).</p>
-            <FormulaBox>
+            <SubTitle>Resistència d'un conductor (Llei de Pouillet)</SubTitle>
+             <FormulaBox>
                 {`$$ R = \\rho \\cdot \\frac{L}{S} $$`}
-                <p className="text-sm text-slate-600 mt-2">
-                    $\rho$: Resistivitat del material ($\Omega \cdot mm^2 / m$)<br/>
-                    $L$: Longitud (m)<br/>
-                    $S$: Secció ($mm^2$)
-                </p>
+                <p className="text-sm text-slate-600 mt-2">$\rho$ = Resistivitat, $L$ = Longitud, $S$ = Secció.</p>
             </FormulaBox>
         </section>
 
+        {/* 3. Llei d'Ohm Generalitzada */}
         <section>
-            <SectionTitle color="text-[#EAB308]">4. Potència i Energia</SectionTitle>
-            <SubTitle>Potència Elèctrica ($P$)</SubTitle>
-            <p>L'energia consumida per unitat de temps. En components resistius, es dissipa en forma de calor (Efecte Joule).</p>
-            <FormulaBox>
-                {`$$ P = V \\cdot I = I^2 \\cdot R = \\frac{V^2}{R} $$`}
-                <p className="text-sm text-slate-600 mt-1">Unitat: Watt (W)</p>
-            </FormulaBox>
-
-            <SubTitle>Energia ($E$)</SubTitle>
-            <FormulaBox>
-                $$ E = P \cdot t $$
-                <p className="text-sm text-slate-600 mt-1">Unitats: Joule (J) o Kilowatt-hora (kWh)</p>
-            </FormulaBox>
-            <div className="bg-yellow-50 p-4 rounded border border-yellow-200">
-                <p className="font-bold text-sm">Càlcul de Cost:</p>
-                <p>Cost = Energia (kWh) $\times$ Preu (€/kWh)</p>
+            <SectionTitle color="text-[#EAB308]">3. Llei d'Ohm Generalitzada</SectionTitle>
+            <p>En un circuit real tenim generadors (piles) i receptors (motors, bombetes). Els generadors tenen una <strong>força electromotriu ($E$)</strong> i els motors una <strong>força contraelectromotriu ($E'$)</strong>. A més, tots tenen resistències internes ($r, r'$).</p>
+            
+            <div className="flex flex-col md:flex-row gap-4 my-6">
+                <div className="flex-1 bg-green-50 p-4 rounded border border-green-200">
+                    <h4 className="font-bold text-green-800">Generador ($E, r$)</h4>
+                    <p className="text-sm">Transforma energia no elèctrica en elèctrica.</p>
+                    <p className="text-sm mt-2">Tensió en borns: $V = E - I \cdot r$</p>
+                </div>
+                <div className="flex-1 bg-red-50 p-4 rounded border border-red-200">
+                    <h4 className="font-bold text-red-800">Receptor ($E', r'$)</h4>
+                    <p className="text-sm">Transforma energia elèctrica en mecànica/química (Ex: Motor).</p>
+                    <p className="text-sm mt-2">Tensió en borns: $V = E' + I \cdot r'$</p>
+                </div>
             </div>
+
+            <FormulaBox title="Fórmula Generalitzada per a Circuit Sèrie">
+                {`$$ I = \\frac{\\sum E - \\sum E'}{\\sum R_{ext} + \\sum r + \\sum r'} $$`}
+                <p className="text-sm text-slate-600 mt-2">La intensitat és igual a la suma de forces electromotrius menys les contraelectromotrius, dividit per la resistència total del circuit (externes + internes).</p>
+            </FormulaBox>
         </section>
 
+        {/* 4. Anàlisi de Circuits */}
         <section>
-            <SectionTitle color="text-[#EAB308]">5. Associació de Resistències</SectionTitle>
-            <div className="grid md:grid-cols-2 gap-8">
+            <SectionTitle color="text-[#EAB308]">4. Associació de Circuits</SectionTitle>
+            
+            <div className="space-y-8">
                 <div>
-                    <h3 className="font-bold text-lg text-[#2156A0] mb-2">Circuit Sèrie</h3>
-                    <p className="text-sm mb-2 text-slate-600">Els components estan un darrere l'altre. La intensitat és la mateixa per a tots.</p>
-                    <FormulaBox>
-                        {`$$ R_{eq} = R_1 + R_2 + R_3... $$`}
-                        $$ I_T = I_1 = I_2 $$
-                        $$ V_T = V_1 + V_2 + ... $$
+                    <SubTitle>Circuit Sèrie</SubTitle>
+                    <p>Un sol camí per al corrent. Si un element falla, tot s'atura.</p>
+                     <FormulaBox>
+                        {`$$ R_{eq} = R_1 + R_2 + ... $$`}
+                        $$ I_T = I_1 = I_2 $$ (Constant)
+                        $$ V_T = V_1 + V_2 + ... $$ (Es reparteix)
                     </FormulaBox>
                 </div>
+
                 <div>
-                    <h3 className="font-bold text-lg text-[#2156A0] mb-2">Circuit Paral·lel</h3>
-                    <p className="text-sm mb-2 text-slate-600">Els components estan connectats als mateixos punts. El voltatge és el mateix per a tots.</p>
-                    <FormulaBox>
+                    <SubTitle>Circuit Paral·lel</SubTitle>
+                    <p>Múltiples camins (branques). Si un falla, els altres funcionen.</p>
+                     <FormulaBox>
                         {`$$ \\frac{1}{R_{eq}} = \\frac{1}{R_1} + \\frac{1}{R_2} + ... $$`}
-                         $$ V_T = V_1 = V_2 $$
-                         $$ I_T = I_1 + I_2 + ... $$
+                         $$ V_T = V_1 = V_2 $$ (Constant)
+                         $$ I_T = I_1 + I_2 + ... $$ (Es reparteix)
                     </FormulaBox>
                 </div>
+
+                <div>
+                    <SubTitle>Circuits Mixtes</SubTitle>
+                    <p>Combinació de sèrie i paral·lel. Per resoldre'ls:</p>
+                    <ol className="list-decimal list-inside mt-2 space-y-1 bg-slate-50 p-4 rounded border border-slate-200">
+                        <li>Identificar grups de resistències senzilles (paral·lels o sèries clars).</li>
+                        <li>Calcular la seva resistència equivalent parcial.</li>
+                        <li>Redibuixar el circuit simplificat.</li>
+                        <li>{`Repetir fins a obtenir una única $R_{eq}$ total.`}</li>
+                        <li>{`Calcular $I_{total}$ i anar desfent passos enrere per trobar V i I parcials.`}</li>
+                    </ol>
+                </div>
             </div>
+        </section>
+
+        {/* 5. Lleis de Kirchhoff */}
+        <section>
+            <SectionTitle color="text-[#EAB308]">5. Lleis de Kirchhoff</SectionTitle>
+            <p className="mb-4">Per a xarxes complexes on no podem simplificar només amb sèrie/paral·lel.</p>
+
+            <SubTitle>1a Llei: Llei dels Nusos</SubTitle>
+            <DiagramBox>
+                 <svg viewBox="0 0 200 100" className="w-48 h-24">
+                    <circle cx="100" cy="50" r="4" fill="black" />
+                    <line x1="20" y1="50" x2="100" y2="50" stroke="black" strokeWidth="2" markerEnd="url(#arrow)" />
+                    <line x1="100" y1="50" x2="180" y2="20" stroke="black" strokeWidth="2" markerEnd="url(#arrow)" />
+                    <line x1="100" y1="50" x2="180" y2="80" stroke="black" strokeWidth="2" markerEnd="url(#arrow)" />
+                    <text x="30" y="40" fontSize="12">I1 (entra)</text>
+                    <text x="140" y="30" fontSize="12">I2 (surt)</text>
+                    <text x="140" y="80" fontSize="12">I3 (surt)</text>
+                </svg>
+                <p className="mt-2 text-center text-sm italic">La suma de corrents que entren és igual a la suma dels que surten.</p>
+            </DiagramBox>
+            <FormulaBox>
+                {`$$ \\sum I_{entrades} = \\sum I_{sortides} $$`}
+            </FormulaBox>
+
+            <SubTitle>2a Llei: Llei de les Malles</SubTitle>
+            <p>En qualsevol camí tancat (malla), la suma de les caigudes de tensió és igual a la suma de les forces electromotrius.</p>
+            <FormulaBox>
+                 {`$$ \\sum E = \\sum (I \\cdot R) $$`}
+            </FormulaBox>
+            <div className="bg-red-50 p-4 rounded border border-red-200 text-sm mt-4">
+                <strong>Conveni de Signes:</strong>
+                <ul className="list-disc list-inside mt-1">
+                    <li>Generadors ($E$): Positiu si travessem de (-) a (+).</li>
+                    <li>Resistències ($I \cdot R$): Positiu si caminem a favor del corrent.</li>
+                </ul>
+            </div>
+        </section>
+
+         {/* 6. Màquines Elèctriques */}
+         <section>
+            <SectionTitle color="text-[#EAB308]">6. Màquines Elèctriques</SectionTitle>
+            <div className="grid md:grid-cols-2 gap-6">
+                <div className="bg-white p-5 rounded-lg shadow-sm border border-slate-200">
+                    <h4 className="font-bold text-[#2156A0] text-lg mb-2">Generadors</h4>
+                    <p className="text-sm mb-2">Transformen energia mecànica en elèctrica.</p>
+                    <ul className="list-disc list-inside text-sm text-slate-600">
+                        <li><strong>Dinamos:</strong> Produeixen Corrent Continu. Utilitzen un col·lector de delgues.</li>
+                        <li><strong>Alternadors:</strong> Produeixen Corrent Altern. Utilitzen anells lliscants.</li>
+                    </ul>
+                </div>
+                 <div className="bg-white p-5 rounded-lg shadow-sm border border-slate-200">
+                    <h4 className="font-bold text-[#2156A0] text-lg mb-2">Motors</h4>
+                    <p className="text-sm mb-2">Transformen energia elèctrica en mecànica.</p>
+                    <ul className="list-disc list-inside text-sm text-slate-600">
+                        <li><strong>Motor CC:</strong> Reversible (pot actuar com a dinamo).</li>
+                        <li><strong>Motor CA:</strong> Síncrons i Asíncrons (d'inducció).</li>
+                    </ul>
+                </div>
+            </div>
+             <FormulaBox title="Rendiment en Màquines">
+                 {`$$ \\eta = \\frac{P_{útil}}{P_{absorbida}} $$`}
+                 <p className="text-sm text-slate-600 mt-2">{`En un motor: $P_{abs} = V \\cdot I$ i $P_{útil} = P_{abs} - P_{pèrdues}$`}</p>
+            </FormulaBox>
         </section>
     </div>
 );
@@ -396,7 +496,7 @@ const UP2Formulas = () => (
         <div className="bg-[#EAB308] text-white p-4 rounded-xl shadow-md mb-6 flex justify-between items-center print:hidden">
             <div>
                 <h1 className="text-xl font-bold">Formulari Examen - UP 2</h1>
-                <p className="text-yellow-100 text-sm">Recull de fórmules d'Electricitat i Corrent Continu.</p>
+                <p className="text-yellow-100 text-sm">Recull de fórmules d'Electricitat, Ohm Generalitzada i Kirchhoff.</p>
             </div>
              <PrintButton />
         </div>
@@ -408,54 +508,68 @@ const UP2Formulas = () => (
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6 print:grid-cols-2 print:gap-4 print:text-sm">
              
-             {/* Box 1 */}
+             {/* Box 1: Conceptes Bàsics */}
              <div className="space-y-6 print:space-y-4">
                  <div className="border border-slate-300 rounded p-4 bg-white shadow-sm">
-                    <h4 className="font-bold text-blue-800 border-b border-slate-200 pb-2 mb-3">Llei d'Ohm i Resistència</h4>
-                    <div className="mb-4">
-                        <p className="font-semibold text-center mb-2 text-lg">$V = I \cdot R$</p>
-                        <div className="flex justify-around text-sm">
-                            <span>{`$I = \\frac{V}{R}$`}</span>
-                            <span>{`$R = \\frac{V}{I}$`}</span>
-                        </div>
+                    <h4 className="font-bold text-blue-800 border-b border-slate-200 pb-2 mb-3">Lleis Fonamentals</h4>
+                    <p className="mb-2"><strong>Llei d'Ohm:</strong> $V = I \cdot R$</p>
+                    <p className="mb-2"><strong>Resistència (Pouillet):</strong> {`$R = \\rho \\frac{L}{S}$`}</p>
+                    <p className="mb-2"><strong>Potència:</strong> $P = V \cdot I = I^2 \cdot R$</p>
+                    <p><strong>Energia:</strong> $E = P \cdot t$ (J o kWh)</p>
+                     <p className="text-xs mt-2 text-slate-500">1 kWh = $3.6 \cdot 10^6$ J</p>
+                </div>
+
+                <div className="border border-slate-300 rounded p-4 bg-white shadow-sm">
+                    <h4 className="font-bold text-blue-800 border-b border-slate-200 pb-2 mb-3">Llei d'Ohm Generalitzada</h4>
+                    <div className="mb-3 p-2 bg-yellow-50 rounded text-center">
+                        {`$$ I = \\frac{\\sum E - \\sum E'}{\\sum R + \\sum r + \\sum r'} $$`}
                     </div>
-                    <p className="mt-4"><strong>Llei de Pouillet:</strong> {`$R = \\rho \\cdot \\frac{L}{S}$`}</p>
-                    <p className="text-xs text-slate-500 mt-1">($L$ en metres, $S$ en $mm^2$, $\rho$ en $\Omega \cdot mm^2 / m$)</p>
+                    <p className="text-sm"><strong>Generador:</strong> {`$V_{borns} = E - I \\cdot r$`}</p>
+                    <p className="text-sm"><strong>Receptor:</strong> {`$V_{borns} = E' + I \\cdot r'$`}</p>
+                    <p className="text-xs text-slate-500 mt-2">E: F. Electromotriu | E': F. Contraelectromotriu</p>
                 </div>
 
                  <div className="border border-slate-300 rounded p-4 bg-white shadow-sm">
-                    <h4 className="font-bold text-blue-800 border-b border-slate-200 pb-2 mb-3">Potència i Energia</h4>
-                    <p><strong>Potència:</strong> $P = V \cdot I$</p>
-                    <p className="ml-4 text-slate-600 text-sm">Altres formes: {`$P = I^2 \\cdot R = \\frac{V^2}{R}$`}</p>
-                    <p className="mt-2"><strong>Energia:</strong> $E = P \cdot t$</p>
-                    <p><strong>Efecte Joule (Calor):</strong> $Q = I^2 \cdot R \cdot t$ (Joules)</p>
-                    <p className="mt-2 text-sm"><strong>1 kWh</strong> = $3.6 \times 10^6$ J</p>
+                    <h4 className="font-bold text-blue-800 border-b border-slate-200 pb-2 mb-3">Lleis de Kirchhoff</h4>
+                    <p className="mb-2"><strong>1a Llei (Nusos):</strong></p>
+                    {`$$ \\sum I_{entrades} = \\sum I_{sortides} $$`}
+                    <p className="mt-2 mb-2"><strong>2a Llei (Malles):</strong></p>
+                    {`$$ \\sum E = \\sum (I \\cdot R) $$`}
                 </div>
             </div>
 
-            {/* Box 2 */}
+            {/* Box 2: Associacions i Màquines */}
             <div className="space-y-6 print:space-y-4">
                  <div className="border border-slate-300 rounded p-4 bg-white shadow-sm">
                     <h4 className="font-bold text-blue-800 border-b border-slate-200 pb-2 mb-3">Associació Sèrie</h4>
-                    <p className="mb-2"><strong>Resistència Total:</strong></p>
-                    $$ R_T = R_1 + R_2 + R_3 + \dots $$
+                    <p><strong>R. Equivalent:</strong> {`$R_T = \\sum R_i$`}</p>
                     <p className="mt-2"><strong>Propietats:</strong></p>
-                    <ul className="list-disc list-inside text-sm space-y-1">
-                        <li>$I_T = I_1 = I_2 = \dots$ (Constant)</li>
-                        <li>$V_T = V_1 + V_2 + \dots$ (Es reparteix)</li>
+                    <ul className="list-disc list-inside text-sm pl-2">
+                        <li>$I$ és constant en tot el circuit.</li>
+                        <li>$V$ es reparteix ($V_T = \sum V_i$).</li>
+                        <li>Generadors en sèrie: $E_T = \sum E$.</li>
                     </ul>
                 </div>
 
                 <div className="border border-slate-300 rounded p-4 bg-white shadow-sm">
                     <h4 className="font-bold text-blue-800 border-b border-slate-200 pb-2 mb-3">Associació Paral·lel</h4>
-                    <p className="mb-2"><strong>Resistència Total:</strong></p>
-                    {`$$ \\frac{1}{R_T} = \\frac{1}{R_1} + \\frac{1}{R_2} + \\dots $$`}
-                    <p className="text-xs text-slate-500 mb-2">Per a 2 resistències: {`$R_T = \\frac{R_1 \\cdot R_2}{R_1 + R_2}$`}</p>
-                    <p><strong>Propietats:</strong></p>
-                    <ul className="list-disc list-inside text-sm space-y-1">
-                        <li>$V_T = V_1 = V_2 = \dots$ (Constant)</li>
-                        <li>$I_T = I_1 + I_2 + \dots$ (Es reparteix)</li>
+                    <p><strong>R. Equivalent:</strong> {`$\\frac{1}{R_T} = \\sum \\frac{1}{R_i}$`}</p>
+                    <p className="text-xs text-slate-500 mb-2">2 Resistències: {`$R_T = \\frac{R_1 \\cdot R_2}{R_1 + R_2}$`}</p>
+                    <p className="mt-2"><strong>Propietats:</strong></p>
+                    <ul className="list-disc list-inside text-sm pl-2">
+                        <li>$V$ és constant en totes les branques.</li>
+                        <li>$I$ es reparteix ($I_T = \sum I_i$).</li>
                     </ul>
+                </div>
+
+                 <div className="border border-slate-300 rounded p-4 bg-white shadow-sm">
+                    <h4 className="font-bold text-blue-800 border-b border-slate-200 pb-2 mb-3">Màquines Elèctriques</h4>
+                    <p><strong>Rendiment ($\eta$):</strong></p>
+                    {`$$ \\eta (\\%) = \\frac{P_{útil}}{P_{abs}} \\cdot 100 $$`}
+                    <div className="mt-2 text-sm">
+                        <p><strong>Generador:</strong> {`$P_{abs}$ mecànica $\\to$ $P_{útil}$ elèctrica`}</p>
+                        <p><strong>Motor:</strong> {`$P_{abs}$ elèctrica $\\to$ $P_{útil}$ mecànica`}</p>
+                    </div>
                 </div>
             </div>
         </div>
